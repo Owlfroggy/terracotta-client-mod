@@ -8,7 +8,7 @@
 		"Owlfroggy"
 	],
 	"contact": {
-		"homepage": "https://owlfroggy.github.io/terracotta-docs/",
+		"homepage": "https://owlfroggy.github.io/terracotta-beta-docs/",
 		"sources": "https://github.com/Owlfroggy/terracotta-client-mod"
 	},
 	"license": "BSD-3-Clause",
@@ -26,8 +26,8 @@
 		"terracotta-client.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.19.5",
-		"minecraft": "~26.3",
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
 		"java": ">=25",
 		"fabric-api": "*"
 	},

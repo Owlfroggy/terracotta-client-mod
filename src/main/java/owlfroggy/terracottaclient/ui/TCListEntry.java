@@ -38,7 +38,7 @@ public class TCListEntry<E extends ContainerObjectSelectionList.Entry<E>> extend
     @Override public int getWidth() { return super.getWidth()+(listWidget.scrollable() ? 19 : 17); }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+    public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
         if (drawDivider) {
             graphics.fill(
                 this.getContentX(), this.getContentBottom()+4,

@@ -115,28 +115,28 @@ public class TokenListWidget extends TCListWidget<TokenListWidget.TokenEntry> {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             if (TokenManager.getToken(token.getToken()) == null) {
                 listWidget.entries.remove(this);
                 return;
             }
 
-            super.extractContent(graphics,mouseX,mouseY,hovered,a);
+            super.extractContent(graphics, hovered);
 
             int connectionCount = APIServer.getTokenConnections(token).size();
 
             removeButton.setPosition(this.getContentX() + this.getContentWidth() - removeButton.getWidth(), this.getContentY());
-            removeButton.extractRenderState(graphics, mouseX, mouseY, a);
+            removeButton.extractRenderState(graphics);
 
             infoButton.setPosition(this.getContentX() + this.getContentWidth() - infoButton.getWidth() - 22, this.getContentY());
-            infoButton.extractRenderState(graphics, mouseX, mouseY, a);
+            infoButton.extractRenderState(graphics);
 
             disconnectButton.setPosition(this.getContentX() + this.getContentWidth() - disconnectButton.getWidth() - 44, this.getContentY());
-            disconnectButton.visible = connectionCount > 0; // TODO: make this actually work
+            disconnectButton.setVisible(connectionCount > 0); // made it work
             disconnectButton.setTooltip(Tooltip.create(Component.translatable(
                 connectionCount == 1 ? "terracotta-client.permissions.button.disconnect" : "terracotta-client.permissions.button.disconnect.multi"
             )));
-            disconnectButton.extractRenderState(graphics, mouseX, mouseY, a);
+            disconnectButton.extractRenderState(graphics);
 
             graphics.text(TCClient.MCI.font,token.getAppName(), this.getContentX(), this.getContentY()+1, -1);
 
