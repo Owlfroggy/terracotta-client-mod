@@ -5,6 +5,7 @@ import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.NonNull;
 import owlfroggy.terracottaclient.TCClient;
@@ -21,7 +22,7 @@ public class ComponentWidget implements GuiEventListener, NarratableEntry, Rende
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         graphics.text(TCClient.MCI.font, comp, x, y, -1);
     }
 
@@ -32,7 +33,7 @@ public class ComponentWidget implements GuiEventListener, NarratableEntry, Rende
     public boolean isFocused() { return false; }
 
     @Override
-    public @NonNull NarrationPriority narrationPriority() {
+    public @NonNull NarrationPriority narrationPriority(@NonNull NarrationTrigger trigger) {
         return NarrationPriority.HOVERED;
     }
 

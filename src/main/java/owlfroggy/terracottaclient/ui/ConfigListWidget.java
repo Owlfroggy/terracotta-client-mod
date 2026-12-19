@@ -108,11 +108,11 @@ public class ConfigListWidget extends TCListWidget<ConfigListWidget.ConfigEntry>
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
-            super.extractContent(graphics, mouseX, mouseY, hovered, a);
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+            super.extractContent(graphics, hovered);
 
             button.setPosition(getContentX() + getContentWidth()/2 - button.getWidth()/2, getContentY());
-            button.extractRenderState(graphics, mouseX, mouseY, a);
+            button.extractRenderState(graphics);
         }
     }
 
@@ -127,8 +127,11 @@ public class ConfigListWidget extends TCListWidget<ConfigListWidget.ConfigEntry>
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
-            super.extractContent(graphics,mouseX,mouseY,hovered,a);
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+            super.extractContent(graphics, hovered);
+
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
 
             Component configNameComp = Component.translatable("terracotta-client.config.value."+key+".name");
 
@@ -209,11 +212,11 @@ public class ConfigListWidget extends TCListWidget<ConfigListWidget.ConfigEntry>
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
-            super.extractContent(graphics, mouseX, mouseY, hovered, a);
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+            super.extractContent(graphics, hovered);
 
             checkbox.setPosition(getContentRight() - 20, getContentY());
-            checkbox.extractContents(graphics, mouseX, mouseY, a);
+            checkbox.extractContents(graphics);
         }
     }
 
@@ -252,9 +255,9 @@ public class ConfigListWidget extends TCListWidget<ConfigListWidget.ConfigEntry>
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 
-            super.extractContent(graphics, mouseX, mouseY, hovered, a);
+            super.extractContent(graphics, hovered);
 
             Component msg = Component.literal("error :(").withColor(TextColor.RED);
             try {
@@ -264,7 +267,7 @@ public class ConfigListWidget extends TCListWidget<ConfigListWidget.ConfigEntry>
 
             button.setPosition(getContentRight() - button.getWidth(), getContentY());
             button.setMessage(msg);
-            button.extractRenderState(graphics, mouseX, mouseY, a);
+            button.extractRenderState(graphics);
         }
     }
 }

@@ -1,12 +1,13 @@
 {
   "required": true,
   "package": "owlfroggy.terracottaclient.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
   "mixins": [
     "BlockEntityUpdateInterceptor",
     "ChatMessageInterceptor",
     "ChunkDeltaInterceptor",
     "ChunkLoadInterceptor",
+    "CommandBoxAccessor",
     "ScreenSlotUpdateInterceptor",
     "SetPlayerInvInterceptor",
     "TeleportInterceptor"
@@ -18,14 +19,15 @@
     "requireAnnotations": true
   },
   "client": [
-    "HotbarItemDecorationDrawer",
-    "ItemDecorationDrawer",
     "ClientBlockUpdateInterceptor",
     "ClientCommandInterceptor",
+    "ClientCommonPacketListenerAccessor",
     "CommandTreeInterceptor",
-    "ScreenOpenInterceptor",
-    "SequencedPacketAccessor",
+    "GuiRendererAccessor",
     "GuiRendererRetargeter",
-    "GuiRendererAccessor"
+    "HotbarItemDecorationDrawer",
+    "ItemDecorationDrawer",
+    "ScreenOpenInterceptor",
+    "SequencedPacketAccessor"
   ]
 }

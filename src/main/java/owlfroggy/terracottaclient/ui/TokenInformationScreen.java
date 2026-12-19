@@ -49,14 +49,14 @@ public class TokenInformationScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         graphics.fill(
             this.width/2-150,0,
             this.width/2+150,this.height,
             0x70000000
         );
 
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+        super.extractRenderState(graphics);
 
         Component title = Component.translatable(
             "terracotta-client.permissions.info.title",

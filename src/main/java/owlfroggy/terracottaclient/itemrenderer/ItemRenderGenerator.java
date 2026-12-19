@@ -40,22 +40,20 @@ public class ItemRenderGenerator {
             throw new IllegalStateException("Tried to capture screenshot of an incomplete framebuffer");
         } else {
             GpuBuffer buffer = RenderSystem.getDevice().createBuffer(() -> "Screenshot buffer", 9, (long)width * (long)height * (long)sourceTexture.getFormat().blockSize());
-            RenderSystem.getDevice().createCommandEncoder().copyTextureToBuffer(sourceTexture, buffer, 0L, () -> {
-                try (GpuBufferSlice.MappedView read = buffer.map(true, false)) {
-                    NativeImage image = new NativeImage(width, height, false);
 
-                    for(int y = 0; y < height; ++y) {
-                        for(int x = 0; x < width; ++x) {
-                            int argb = read.data().getInt((x + y * width) * sourceTexture.getFormat().blockSize());
-                            image.setPixelABGR(x, height - y - 1, argb);
-                        }
+            try (buffer; GpuBufferSlice.MappedView read = buffer.map(true, false)) {
+                RenderSystem.getDevice().createCommandEncoder().copyTextureToBuffer(sourceTexture, buffer, 0L, 0);
+                NativeImage image = new NativeImage(width, height, false);
+
+                for (int y = 0; y < height; ++y) {
+                    for (int x = 0; x < width; ++x) {
+                        int argb = read.data().getInt((x + y * width) * sourceTexture.getFormat().blockSize());
+                        image.setPixelABGR(x, height - y - 1, argb);
                     }
-
-                    callback.accept(image);
                 }
 
-                buffer.close();
-            }, 0);
+                callback.accept(image);
+            }
         }
     }
 

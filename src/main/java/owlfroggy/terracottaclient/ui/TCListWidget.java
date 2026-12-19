@@ -30,9 +30,9 @@ public class TCListWidget<E extends TCListEntry<E>> extends ContainerObjectSelec
     }
 
     @Override
-    protected void extractListItems(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractListItems(GuiGraphicsExtractor graphics) {
         // if this isn't done here, switching between the scrollable and non-scrollable layout doesnt always happen when it should
         this.refreshScrollAmount();
-        super.extractListItems(graphics, mouseX, mouseY, a);
+        super.extractListItems(graphics);
     }
 }
