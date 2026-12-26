@@ -158,9 +158,10 @@ public class APIServer extends WebSocketServer {
 
     /** this is the command handler for /tcallow and /tcdeny */
     public static int decideAppAuthentication(CommandContext<FabricClientCommandSource> commandContext, boolean allow) {
-        if (TCClient.API_SERVER == null)
+        if (TCClient.API_SERVER == null) {
             MsgHelper.safeTCMessage(Component.translatable("terracotta-client.permissions.apiNotStartedYet").withColor(TextColor.RED));
-
+            return 0;
+        }
         int appId = IntegerArgumentType.getInteger(commandContext, "app_id");
         if (!TCClient.API_SERVER.connectedAppsById.containsKey(appId)) {
             MsgHelper.safeTCMessage(Component.translatable("terracotta-client.permissions.invalidApp",appId).withColor(TextColor.RED));
